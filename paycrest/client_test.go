@@ -85,4 +85,3 @@ func TestParseRetryAfter_overflowAndZero(t *testing.T) {
 		t.Fatalf("negative: got %v ok=%v", d, ok)
 	}
 }
-

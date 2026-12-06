@@ -114,4 +114,3 @@ func Test_appendCreateOrderWatchHint_quotesID(t *testing.T) {
 		t.Fatalf("expected %q in:\n%s", want, out)
 	}
 }
-

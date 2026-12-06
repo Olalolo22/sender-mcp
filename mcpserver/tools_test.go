@@ -42,7 +42,10 @@ func Test_RegisterTools_annotationsAndVerifyAccount(t *testing.T) {
 		var err error
 		gotBody, err = io.ReadAll(r.Body)
 		if err != nil {
-			t.Fatalf("read body: %v", err)
+			// t.Fatalf must not be called from the server goroutine.
+			t.Errorf("read body: %v", err)
+			http.Error(w, "read body", http.StatusBadRequest)
+			return
 		}
 		w.Header().Set("Content-Type", "application/json")
 		_, _ = w.Write([]byte(`{"status":"success","data":{"accountName":"JANE DOE"}}`))
@@ -82,15 +85,15 @@ func Test_RegisterTools_annotationsAndVerifyAccount(t *testing.T) {
 	}
 
 	readOnlyTools := map[string]bool{
-		"paycrest_get_currencies":       true,
-		"paycrest_get_institutions":     true,
-		"paycrest_get_tokens":           true,
-		"paycrest_get_pubkey":           true,
-		"paycrest_get_rates":            true,
-		"paycrest_verify_account":       true,
-		"paycrest_list_sender_orders":   true,
-		"paycrest_watch_sender_order":   true,
-		"paycrest_get_sender_order":     true,
+		"paycrest_get_currencies":     true,
+		"paycrest_get_institutions":   true,
+		"paycrest_get_tokens":         true,
+		"paycrest_get_pubkey":         true,
+		"paycrest_get_rates":          true,
+		"paycrest_verify_account":     true,
+		"paycrest_list_sender_orders": true,
+		"paycrest_watch_sender_order": true,
+		"paycrest_get_sender_order":   true,
 	}
 	seen := make(map[string]bool)
 	for _, tool := range listRes.Tools {

@@ -219,4 +219,3 @@ func Test_watchSenderOrderTranscript_invalidJSONNoDuplicateBody(t *testing.T) {
 		t.Fatalf("expected raw body printed once, got count=%d:\n%s", count, out)
 	}
 }
-
